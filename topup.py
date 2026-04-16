@@ -1,9 +1,13 @@
-def t(a,b,c):
- x=a*b
- x=x+c
- if x>50000:
-  x=50000
- y=x*0.1
- print("total:",x)
- print("fee:",y)
- return x,y
+MAX_TOPUP = 50000
+ADMIN_FEE_RATE = 0.1
+
+def hitung_total_topup(jumlah_item, harga_per_item, biaya_tambahan):
+    total = jumlah_item * harga_per_item
+    total += biaya_tambahan
+
+    if total > MAX_TOPUP:
+        total = MAX_TOPUP
+
+    biaya_admin = total * ADMIN_FEE_RATE
+
+    return total, biaya_admin
